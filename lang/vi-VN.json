@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "Màu embed đã được đặt thành {color}",
                     "reset": "Màu embed đã được đặt lại về mặc định.",
-                    "invalid": "Mã màu hex không hợp lệ. Vui lòng sử dụng mã hex 6 ký tự (ví dụ: `#FF5733` hoặc `FF5733`)."
+                    "invalid": "Mã màu hex không hợp lệ. Vui lòng sử dụng mã hex 6 ký tự (ví dụ: `#F21D2F` hoặc `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "Emoji thành công đã được đặt thành {emoji}",

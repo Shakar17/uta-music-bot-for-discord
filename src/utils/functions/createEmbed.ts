@@ -1,5 +1,6 @@
 import { container } from "@sapphire/framework";
 import { type ColorResolvable, EmbedBuilder } from "discord.js";
+import { EMBED_COLORS, normalizeEmbedColor } from "../../config/colors.js";
 
 type HexColorsType = "error" | "info" | "success" | "warn";
 
@@ -7,10 +8,10 @@ export function createEmbed(type: HexColorsType, message?: string, emoji = false
     const bs = container.data.botSettings;
 
     const colors: Record<HexColorsType, string> = {
-        error: "Red",
-        info: bs.embedColor,
-        success: "Green",
-        warn: "Yellow",
+        error: EMBED_COLORS.error,
+        info: normalizeEmbedColor(bs.embedColor),
+        success: EMBED_COLORS.success,
+        warn: EMBED_COLORS.warn,
     };
 
     const embed = new EmbedBuilder().setColor(colors[type] as ColorResolvable);

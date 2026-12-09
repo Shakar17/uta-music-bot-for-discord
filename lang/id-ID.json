@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "Warna embed udah diset ke {color}",
                     "reset": "Warna embed udah direset ke default.",
-                    "invalid": "Kode warna hex gak valid. Pake 6 karakter hex (contoh: `#FF5733` atau `FF5733`)."
+                    "invalid": "Kode warna hex gak valid. Pake 6 karakter hex (contoh: `#F21D2F` atau `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "Emoji sukses udah diset ke {emoji}",

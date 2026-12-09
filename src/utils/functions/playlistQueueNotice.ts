@@ -1,11 +1,11 @@
 import { type Guild } from "discord.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type PlaylistMetadata } from "../../typings/index.js";
 import { formatBoldCodeSpan } from "./formatCodeSpan.js";
 import { i18n__mf } from "./i18n.js";
 
 export function formatAddedPlaylistNotice(
-    client: Rawon,
+    client: Uta,
     guild: Guild | string | null | undefined,
     addedCount: number,
     playlistText: string,

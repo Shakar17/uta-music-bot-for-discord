@@ -9,7 +9,7 @@ import {
 } from "discord.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type GuildData } from "../../typings/index.js";
 import { inVC, sameVC, validVC } from "../../utils/decorators/MusicUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
@@ -96,8 +96,8 @@ const slashFilterChoices = Object.keys(filterArgs).map((x) => ({ name: x, value:
     },
 })
 export class FilterCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @inVC
@@ -240,7 +240,7 @@ export class FilterCommand extends ContextCommand {
     }
 
     private async saveFilterWithoutQueue(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
         filter: keyof typeof filterArgs,
         state: boolean,
@@ -285,7 +285,7 @@ export class FilterCommand extends ContextCommand {
     }
 
     private async getCurrentFilters(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
     ): Promise<Partial<Record<keyof typeof filterArgs, boolean>>> {
         if (ctx.guild?.queue) {

@@ -4,10 +4,11 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { type Command } from "@sapphire/framework";
 import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
+import { EMBED_COLORS } from "../../config/colors.js";
 import { hasteUrl } from "../../config/env.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { i18n__ } from "../../utils/functions/i18n.js";
 
@@ -37,7 +38,7 @@ import { i18n__ } from "../../utils/functions/i18n.js";
 export class EvalCommand extends ContextCommand {
     public async contextRun(ctx: CommandContext): Promise<void> {
         const localCtx = ctx as CommandContext & LocalCommandContext;
-        const client = localCtx.client as Rawon;
+        const client = localCtx.client as Uta;
         const __ = i18n__(client, localCtx.guild);
         const _msg = localCtx;
         const _client = client;
@@ -97,7 +98,7 @@ export class EvalCommand extends ContextCommand {
                 : `\`\`\`js\n${cleaned}\`\`\``;
 
             embed
-                .setColor("Red")
+                .setColor(EMBED_COLORS.error)
                 .addFields([{ name: __("commands.developers.eval.errorString"), value: error }]);
             await localCtx
                 .send({
@@ -117,7 +118,7 @@ export class EvalCommand extends ContextCommand {
             .replaceAll("@", `@${String.fromCodePoint(8_203)}`);
     }
 
-    private async hastebin(client: Rawon, text: string): Promise<string> {
+    private async hastebin(client: Uta, text: string): Promise<string> {
         const result = await client.request
             .post(`${hasteUrl}/documents`, {
                 body: text,

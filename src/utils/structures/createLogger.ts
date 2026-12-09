@@ -10,7 +10,7 @@ export function createScopedLogger(scope: string, production = false): Logger {
         timestamp: true,
         formatters: {
             level: (label) => ({ level: label }),
-            bindings: () => ({ pid: `Rawon@${process.pid}`, scope }),
+            bindings: () => ({ pid: `Uta@${process.pid}`, scope }),
         },
         ...(production
             ? {}

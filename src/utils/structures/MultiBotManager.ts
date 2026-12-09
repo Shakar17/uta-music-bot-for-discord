@@ -1,9 +1,9 @@
 import { type Guild, type Snowflake } from "discord.js";
 import { discordTokens, isMultiBot } from "../../config/env.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
 export interface BotInstance {
-    client: Rawon;
+    client: Uta;
     tokenIndex: number;
     botId: Snowflake;
     isPrimary: boolean;
@@ -27,7 +27,7 @@ export class MultiBotManager {
         return MultiBotManager.instance;
     }
 
-    public registerBot(client: Rawon, tokenIndex: number, botId: Snowflake): void {
+    public registerBot(client: Uta, tokenIndex: number, botId: Snowflake): void {
         const isPrimary = tokenIndex === 0;
         const instance: BotInstance = {
             client,
@@ -46,7 +46,7 @@ export class MultiBotManager {
         return Array.from(this.bots.values());
     }
 
-    public getPrimaryBot(): Rawon | null {
+    public getPrimaryBot(): Uta | null {
         return this.primaryBot?.client ?? null;
     }
 
@@ -63,7 +63,7 @@ export class MultiBotManager {
         return null;
     }
 
-    public getBotByClient(client: Rawon): BotInstance | null {
+    public getBotByClient(client: Uta): BotInstance | null {
         for (const bot of this.bots.values()) {
             if (bot.client === client) {
                 return bot;
@@ -72,9 +72,9 @@ export class MultiBotManager {
         return null;
     }
 
-    public getResponsibleBot(guild: Guild): Rawon | null {
+    public getResponsibleBot(guild: Guild): Uta | null {
         if (!isMultiBot) {
-            return guild.client as Rawon;
+            return guild.client as Uta;
         }
 
         const primary = this.primaryBot;
@@ -95,12 +95,12 @@ export class MultiBotManager {
             }
         }
 
-        return guild.client as Rawon;
+        return guild.client as Uta;
     }
 
     public getBotsInGuild(guild: Guild): BotInstance[] {
         if (!isMultiBot) {
-            const botInstance = this.getBotByClient(guild.client as Rawon);
+            const botInstance = this.getBotByClient(guild.client as Uta);
             return botInstance ? [botInstance] : [];
         }
 
@@ -138,9 +138,9 @@ export class MultiBotManager {
         return botsInGuild.sort((a, b) => a.tokenIndex - b.tokenIndex);
     }
 
-    public getBotForVoiceChannel(guild: Guild, voiceChannelId: Snowflake): Rawon | null {
+    public getBotForVoiceChannel(guild: Guild, voiceChannelId: Snowflake): Uta | null {
         if (!isMultiBot) {
-            return guild.client as Rawon;
+            return guild.client as Uta;
         }
 
         const guildId = guild.id;
@@ -162,8 +162,8 @@ export class MultiBotManager {
             return null;
         }
 
-        const botsInVoiceChannels = new Map<Rawon, Snowflake | null>();
-        const botsWithQueues = new Map<Rawon, Snowflake | null>();
+        const botsInVoiceChannels = new Map<Uta, Snowflake | null>();
+        const botsWithQueues = new Map<Uta, Snowflake | null>();
 
         for (const bot of botsInGuild) {
             const botGuild = bot.client.guilds.cache.get(guildId);
@@ -256,7 +256,7 @@ export class MultiBotManager {
         return null;
     }
 
-    public shouldRespond(client: Rawon, guild: Guild): boolean {
+    public shouldRespond(client: Uta, guild: Guild): boolean {
         if (!isMultiBot) {
             return true;
         }
@@ -277,7 +277,7 @@ export class MultiBotManager {
     }
 
     public shouldRespondToMusicCommand(
-        client: Rawon,
+        client: Uta,
         guild: Guild,
         userVoiceChannelId: Snowflake | null,
     ): boolean {
@@ -386,7 +386,7 @@ export class MultiBotManager {
         return false;
     }
 
-    public shouldRespondToVoice(client: Rawon, guild: Guild, voiceChannelId: Snowflake): boolean {
+    public shouldRespondToVoice(client: Uta, guild: Guild, voiceChannelId: Snowflake): boolean {
         if (!isMultiBot) {
             return true;
         }

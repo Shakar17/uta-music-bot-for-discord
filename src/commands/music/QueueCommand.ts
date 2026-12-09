@@ -4,7 +4,7 @@ import { type Command } from "@sapphire/framework";
 import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "../../config/index.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type QueueSong } from "../../typings/index.js";
 import { haveQueue } from "../../utils/decorators/MusicUtil.js";
 import { chunk } from "../../utils/functions/chunk.js";
@@ -36,8 +36,8 @@ import { type SongManager } from "../../utils/structures/SongManager.js";
     },
 })
 export class QueueCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @haveQueue

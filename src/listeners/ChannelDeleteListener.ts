@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener, type ListenerOptions } from "@sapphire/framework";
 import { ChannelType, type DMChannel, type GuildChannel } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { hasGetRequestChannel } from "../utils/typeGuards.js";
 
 @ApplyOptions<ListenerOptions>({ event: Events.ChannelDelete })
@@ -16,7 +16,7 @@ export class ChannelDeleteListener extends Listener<typeof Events.ChannelDelete>
         }
 
         const guild = channel.guild;
-        const client = channel.client as Rawon;
+        const client = channel.client as Uta;
         const botId = client.user?.id ?? "unknown";
 
         this.container.debugLog.logData("info", "CHANNEL_DELETE_EVENT", [

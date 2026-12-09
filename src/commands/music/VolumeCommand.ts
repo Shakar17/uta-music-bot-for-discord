@@ -14,7 +14,7 @@ import {
 } from "discord.js";
 import i18n from "../../config/index.js";
 import { CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { haveQueue, inVC, sameVC, validVC } from "../../utils/decorators/MusicUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { createProgressBar } from "../../utils/functions/createProgressBar.js";
@@ -47,8 +47,8 @@ import { copyMusicCommandTarget } from "../../utils/functions/musicCommandTarget
     },
 })
 export class VolumeCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @inVC

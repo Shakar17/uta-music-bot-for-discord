@@ -1,10 +1,10 @@
 import { type CommandComponent } from "../typings/index.js";
 import { type CommandContext } from "./CommandContext.js";
-import { type Rawon } from "./Rawon.js";
+import { type Uta } from "./Uta.js";
 
 export abstract class BaseCommand implements CommandComponent {
     public constructor(
-        public client: Rawon,
+        public client: Uta,
         public meta: CommandComponent["meta"],
     ) {}
 

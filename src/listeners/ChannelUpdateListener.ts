@@ -9,7 +9,7 @@ import {
     type NonThreadGuildBasedChannel,
     type VoiceChannel,
 } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { createEmbed } from "../utils/functions/createEmbed.js";
 import { i18n__ } from "../utils/functions/i18n.js";
 
@@ -40,7 +40,7 @@ export class ChannelUpdateListener extends Listener<typeof Events.ChannelUpdate>
 
         if ((oldChannel as VoiceChannel).rtcRegion !== (newChannel as VoiceChannel).rtcRegion) {
             const queue = newChannel.guild.queue;
-            const client = newChannel.client as Rawon;
+            const client = newChannel.client as Uta;
             const isRequestChannel = client.requestChannelManager.isRequestChannel(
                 newChannel.guild,
                 queue.textChannel.id,

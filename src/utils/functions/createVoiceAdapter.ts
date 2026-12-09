@@ -3,9 +3,9 @@ import {
     type DiscordGatewayAdapterImplementerMethods,
     type DiscordGatewayAdapterLibraryMethods,
 } from "@discordjs/voice";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
-export function createVoiceAdapter(client: Rawon, guildId: string): DiscordGatewayAdapterCreator {
+export function createVoiceAdapter(client: Uta, guildId: string): DiscordGatewayAdapterCreator {
     const guild = client.guilds.cache.get(guildId);
     if (!guild) {
         client.logger.error(

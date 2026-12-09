@@ -10,7 +10,7 @@ import {
     type User,
 } from "discord.js";
 import { CommandContext } from "../structures/CommandContext.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { createEmbed } from "../utils/functions/createEmbed.js";
 import { formatBoldCodeSpan } from "../utils/functions/formatCodeSpan.js";
 import { i18n__, i18n__mf } from "../utils/functions/i18n.js";
@@ -39,7 +39,7 @@ export class MessageCreateListener extends Listener<typeof Events.MessageCreate>
     }
 
     public async run(message: Message): Promise<void> {
-        const client = message.client as Rawon;
+        const client = message.client as Uta;
 
         const cacheKey = `${message.id}:${client.user?.id}`;
         if (this.processedMessages.has(cacheKey)) {
@@ -288,7 +288,7 @@ export class MessageCreateListener extends Listener<typeof Events.MessageCreate>
     }
 
     private async handleRequestChannelMessage(message: Message): Promise<void> {
-        const client = message.client as Rawon;
+        const client = message.client as Uta;
 
         if (!message.guild) {
             return;
@@ -596,7 +596,7 @@ export class MessageCreateListener extends Listener<typeof Events.MessageCreate>
             return;
         }
 
-        const client = message.client as Rawon;
+        const client = message.client as Uta;
         const __mf = i18n__mf(client, message.guild);
 
         const missingPermissions = this.getMissingReplyPermissions(message);
@@ -622,7 +622,7 @@ export class MessageCreateListener extends Listener<typeof Events.MessageCreate>
     }
 
     private getMissingRequestChannelPermissionsForBot(
-        botClient: Rawon,
+        botClient: Uta,
         guildId: string,
         channelId: string,
     ): bigint[] {
@@ -663,7 +663,7 @@ export class MessageCreateListener extends Listener<typeof Events.MessageCreate>
     }
 
     private getUserFromMention(mention: string, message: Message): User | undefined {
-        const client = message.client as Rawon;
+        const client = message.client as Uta;
         const matches = /^<@!?(\d+)>$/u.exec(mention);
         if (!matches) {
             return undefined;

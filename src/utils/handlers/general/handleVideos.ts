@@ -9,7 +9,7 @@ import {
     type VoiceChannel,
 } from "discord.js";
 import { type CommandContext } from "../../../structures/CommandContext.js";
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import { ServerQueue, type ServerQueueTextChannel } from "../../../structures/ServerQueue.js";
 import { type PlaylistMetadata, type Song } from "../../../typings/index.js";
 import { chunk } from "../../functions/chunk.js";
@@ -28,7 +28,7 @@ import { play } from "./play.js";
 
 const PLAYLIST_PROGRESS_MIN_VISIBLE_MS = 2_500;
 
-function isRequestChannel(client: Rawon, ctx: CommandContext): boolean {
+function isRequestChannel(client: Uta, ctx: CommandContext): boolean {
     if (!ctx.guild) {
         return false;
     }
@@ -72,7 +72,7 @@ function canSendQueueMessages(guild: Guild, channel: ServerQueueTextChannel): bo
 }
 
 function resolveQueueTextChannel(
-    client: Rawon,
+    client: Uta,
     ctx: CommandContext,
     voiceChannel: StageChannel | VoiceChannel,
 ): ServerQueueTextChannel | null {
@@ -106,7 +106,7 @@ function resolveQueueTextChannel(
 }
 
 export async function handleVideos(
-    client: Rawon,
+    client: Uta,
     ctx: CommandContext,
     toQueue: Song[],
     voiceChannel: StageChannel | VoiceChannel,

@@ -10,7 +10,7 @@ import {
     type TextChannel,
 } from "discord.js";
 import { CommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type CategoryMeta, type CommandComponent } from "../../typings/index.js";
 import { createEmbed } from "../functions/createEmbed.js";
 import { i18n__mf } from "../functions/i18n.js";
@@ -23,7 +23,7 @@ export class CommandManager extends Collection<string, CommandComponent> {
     private readonly cooldowns = new Collection<string, Collection<Snowflake, number>>();
 
     public constructor(
-        public client: Rawon,
+        public client: Uta,
         private readonly path: string,
     ) {
         super();

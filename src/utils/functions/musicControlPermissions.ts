@@ -1,17 +1,17 @@
 import { type Guild, type GuildMember, PermissionFlagsBits } from "discord.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type QueueSong } from "../../typings/index.js";
 
 type RequesterSource = QueueSong | string | null | undefined;
 
 type MusicPermissionOptions = {
-    client: Rawon;
+    client: Uta;
     guild: Guild;
     member: GuildMember | null | undefined;
     requesterIds?: Iterable<RequesterSource>;
 };
 
-function isDJEnabled(client: Rawon, guild: Guild): boolean {
+function isDJEnabled(client: Uta, guild: Guild): boolean {
     return client.data.data?.[guild.id]?.dj?.enable === true;
 }
 

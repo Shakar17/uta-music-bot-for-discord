@@ -2,7 +2,7 @@ import process from "node:process";
 import { setTimeout } from "node:timers";
 import { ApplicationCommandRegistries, container, RegisterBehavior } from "@sapphire/framework";
 import { clientOptions } from "./config/index.js";
-import { Rawon } from "./structures/Rawon.js";
+import { Uta } from "./structures/Uta.js";
 import { NoStackError } from "./utils/structures/NoStackError.js";
 import { stopAutoUpdater } from "./utils/yt-dlp/index.js";
 
@@ -15,7 +15,7 @@ if (!token) {
 
 ApplicationCommandRegistries.setDefaultBehaviorWhenNotIdentical(RegisterBehavior.BulkOverwrite);
 
-const client = new Rawon(clientOptions);
+const client = new Uta(clientOptions);
 
 const SAVE_QUEUE_TIMEOUT_MS = 5000;
 

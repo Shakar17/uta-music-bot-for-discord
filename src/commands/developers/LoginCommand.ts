@@ -5,7 +5,7 @@ import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { type Message, PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { formatPrefixedCommand } from "../../utils/functions/formatCodeSpan.js";
 import { getEffectivePrefix } from "../../utils/functions/getEffectivePrefix.js";
@@ -50,8 +50,8 @@ import { i18n__, i18n__mf } from "../../utils/functions/i18n.js";
     },
 })
 export class LoginCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     public async contextRun(ctx: CommandContext): Promise<Message | undefined> {
@@ -105,7 +105,7 @@ export class LoginCommand extends ContextCommand {
     }
 
     private async handleStart(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
         __: ReturnType<typeof i18n__>,
         __mf: ReturnType<typeof i18n__mf>,
@@ -235,7 +235,7 @@ export class LoginCommand extends ContextCommand {
     }
 
     private async handleStatus(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
         __: ReturnType<typeof i18n__>,
         __mf: ReturnType<typeof i18n__mf>,
@@ -328,7 +328,7 @@ export class LoginCommand extends ContextCommand {
     }
 
     private async handleLogout(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
         __: ReturnType<typeof i18n__>,
         __mf: ReturnType<typeof i18n__mf>,

@@ -4,14 +4,14 @@ import nodePath from "node:path";
 import process from "node:process";
 import { ChannelType, type Guild, type Role } from "discord.js";
 import prism from "prism-media";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
 const { FFmpeg } = prism;
 
 const UNKNOWN_COMMIT_HASH = "???";
 
 export class ClientUtils {
-    public constructor(public readonly client: Rawon) {}
+    public constructor(public readonly client: Uta) {}
 
     public async fetchDJRole(guild: Guild): Promise<Role | null> {
         const data = this.client.data.data?.[guild.id]?.dj;

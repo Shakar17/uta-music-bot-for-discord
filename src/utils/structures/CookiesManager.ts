@@ -3,7 +3,7 @@ import path from "node:path";
 import process from "node:process";
 import { container } from "@sapphire/framework";
 import { devtoolsPort } from "../../config/env.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { formatPrefixedCommand } from "../../utils/functions/formatCodeSpan.js";
 import { getEffectivePrefix } from "../../utils/functions/getEffectivePrefix.js";
 import { GoogleLoginManager, type LoginSessionInfo } from "./GoogleLoginManager.js";
@@ -33,7 +33,7 @@ export class CookiesManager {
     public readonly cookiesDir: string;
     public readonly loginManager: GoogleLoginManager;
 
-    public constructor(public readonly client: Rawon) {
+    public constructor(public readonly client: Uta) {
         this.cookiesDir = path.resolve(process.cwd(), "cache", "cookies");
         this.loginManager = getSharedLoginManager();
     }

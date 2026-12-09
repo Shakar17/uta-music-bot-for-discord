@@ -1,4 +1,4 @@
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import { type Song } from "../../../typings/index.js";
 import { withYouTubeVideoThumbnail } from "../../functions/getMaxResThumbnail.js";
 import { fetchYouTubeMusicThumbnail } from "./youtubeMusicThumbnail.js";
@@ -38,7 +38,7 @@ function hasSpotifyDisplayUrl(song: Song): boolean {
     }
 }
 
-export async function hydrateYouTubeSongMetadata(client: Rawon, song: Song): Promise<Song> {
+export async function hydrateYouTubeSongMetadata(client: Uta, song: Song): Promise<Song> {
     let hydrated = song;
     if (
         song.isLive !== true &&

@@ -1,9 +1,9 @@
 import { type Event } from "../typings/index.js";
-import { type Rawon } from "./Rawon.js";
+import { type Uta } from "./Uta.js";
 
 export abstract class BaseEvent implements Event {
     public constructor(
-        public client: Rawon,
+        public client: Uta,
         public readonly name: Event["name"],
     ) {}
 

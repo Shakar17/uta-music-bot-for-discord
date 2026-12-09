@@ -5,7 +5,7 @@ import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { type GuildMember, PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type QueueSong } from "../../typings/index.js";
 import { haveQueue, inVC, sameVC } from "../../utils/decorators/MusicUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
@@ -41,8 +41,8 @@ import { checkQuery, play } from "../../utils/handlers/GeneralUtil.js";
     },
 })
 export class SeekCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @inVC

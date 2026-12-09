@@ -12,7 +12,7 @@ import {
 import { type Got } from "got";
 import type * as config from "../config/index.js";
 import { type CommandContext } from "../structures/CommandContext.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { type ServerQueue } from "../structures/ServerQueue.js";
 import { type AudioCacheManager } from "../utils/structures/AudioCacheManager.js";
 import { type ClientUtils } from "../utils/structures/ClientUtils.js";
@@ -131,18 +131,18 @@ export type CommandMeta = {
 
 declare module "discord.js" {
     export interface Client extends OClient {
-        commands: Rawon["commands"];
-        request: Rawon["request"];
-        config: Rawon["config"];
-        logger: Rawon["logger"];
-        events: Rawon["events"];
+        commands: Uta["commands"];
+        request: Uta["request"];
+        config: Uta["config"];
+        logger: Uta["logger"];
+        events: Uta["events"];
 
         build(): Promise<this>;
     }
 
     export interface Guild extends OG {
         queue?: ServerQueue;
-        client: Rawon;
+        client: Uta;
     }
 }
 

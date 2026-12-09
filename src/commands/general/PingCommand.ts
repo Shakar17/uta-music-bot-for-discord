@@ -2,8 +2,9 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { type Command } from "@sapphire/framework";
 import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { type ColorResolvable, PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
+import { EMBED_COLORS } from "../../config/colors.js";
 import i18n from "../../config/index.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { i18n__mf } from "../../utils/functions/i18n.js";
 
@@ -36,7 +37,7 @@ export class PingCommand extends ContextCommand {
             await ctx.deferReply();
         }
 
-        const client = ctx.client as Rawon;
+        const client = ctx.client as Uta;
         const __mf = i18n__mf(client, ctx.guild);
 
         const before = Date.now();
@@ -85,29 +86,18 @@ export class PingCommand extends ContextCommand {
     }
 
     private static searchHex(ms: number | string): ColorResolvable {
-        const listColorHex = [
-            [0, 20, "Green"],
-            [21, 50, "Green"],
-            [51, 100, "Yellow"],
-            [101, 150, "Yellow"],
-            [150, 200, "Red"],
-        ];
+        const latency = Number(ms);
 
-        const defaultColor = "Red";
-
-        const min = listColorHex.map((el) => el[0]);
-        const max = listColorHex.map((el) => el[1]);
-        const hex = listColorHex.map((el) => el[2]);
-        let ret: number | string = "#000000";
-
-        for (let i = 0; i < listColorHex.length; i++) {
-            if (min[i] <= ms && ms <= max[i]) {
-                ret = hex[i];
-                break;
-            } else {
-                ret = defaultColor;
-            }
+        if (!Number.isFinite(latency)) {
+            return EMBED_COLORS.warn;
         }
-        return ret as ColorResolvable;
+        if (latency < 60) {
+            return EMBED_COLORS.success;
+        }
+        if (latency < 150) {
+            return EMBED_COLORS.warn;
+        }
+
+        return EMBED_COLORS.error;
     }
 }

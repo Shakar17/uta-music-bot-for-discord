@@ -7,7 +7,7 @@ import { type Command } from "@sapphire/framework";
 import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { version as DjsVersion, PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "../../config/index.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { createTable } from "../../utils/functions/createTable.js";
 import { formatMS } from "../../utils/functions/formatMS.js";
@@ -40,7 +40,7 @@ const pkg = JSON.parse(
 })
 export class AboutCommand extends ContextCommand {
     public async contextRun(ctx: CommandContext): Promise<void> {
-        const client = ctx.client as Rawon;
+        const client = ctx.client as Uta;
         const __ = i18n__(client, ctx.guild);
         const __mf = i18n__mf(client, ctx.guild);
 
@@ -65,7 +65,10 @@ export class AboutCommand extends ContextCommand {
             [__("commands.general.about.botVersionString"), pkg.version],
             [__("commands.general.about.commitString"), client.utils.getCommitHash("HEAD")],
             [""],
-            [__("commands.general.about.sourceCodeString"), "https://github.com/stegripe/rawon"],
+            [
+                __("commands.general.about.sourceCodeString"),
+                "https://github.com/Shakar17/uta-music-bot-for-discord",
+            ],
         ];
         const value = createTable(values);
 

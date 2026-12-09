@@ -5,7 +5,7 @@ import { PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "i18n";
 import i18nConfig from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { memberReqPerms } from "../../utils/decorators/CommonUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { i18n__, supportedLocales } from "../../utils/functions/i18n.js";
@@ -67,8 +67,8 @@ function findLocale(input: string): string | null {
     },
 })
 export class LanguageCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @memberReqPerms(["ManageGuild"], i18nConfig.__("commands.general.language.noPermission"))

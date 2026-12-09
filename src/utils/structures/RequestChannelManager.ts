@@ -23,8 +23,9 @@ import {
     ThumbnailBuilder,
     type VoiceChannel,
 } from "discord.js";
+import { EMBED_COLORS, hexToInt } from "../../config/colors.js";
 import { cdnAsset } from "../../config/env.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../functions/createEmbed.js";
 import { getMaxResThumbnail } from "../functions/getMaxResThumbnail.js";
 import { i18n__, i18n__mf } from "../functions/i18n.js";
@@ -41,6 +42,8 @@ type PlayerStatusGridItem = {
     value: string;
 };
 
+const DEFAULT_ACCENT_COLOR = hexToInt(EMBED_COLORS.info) ?? 0xf21d2f;
+
 export class RequestChannelManager {
     private readonly pendingUpdates = new Map<string, NodeJS.Timeout>();
     private readonly updateGenerations = new Map<string, number>();
@@ -55,17 +58,12 @@ export class RequestChannelManager {
         ChannelType.GuildStageVoice,
     ]);
 
-    public constructor(public readonly client: Rawon) {}
+    public constructor(public readonly client: Uta) {}
 
     private getPlayerAccentColor(): number {
-        const normalizedColor = this.client.data.botSettings.embedColor.replace(/^#/u, "");
-        const parsedColor = Number.parseInt(normalizedColor, 16);
+        const accent = hexToInt(this.client.data.botSettings.embedColor);
 
-        if (!Number.isFinite(parsedColor) || parsedColor < 0 || parsedColor > 0xffffff) {
-            return 0x22c9ff;
-        }
-
-        return parsedColor;
+        return accent ?? DEFAULT_ACCENT_COLOR;
     }
 
     private getSafeImageUrl(url: string | null | undefined): string {
@@ -73,7 +71,7 @@ export class RequestChannelManager {
             return url;
         }
 
-        return cdnAsset("/images/rawon_splash.png");
+        return cdnAsset("/images/uta_splash.png");
     }
 
     private formatQueueFooter(

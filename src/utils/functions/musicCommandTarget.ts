@@ -1,7 +1,7 @@
 import { type Guild, type GuildMember, type Snowflake } from "discord.js";
 import { isMultiBot } from "../../config/env.js";
 import { type CommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
 export const MUSIC_COMMAND_TARGET_KEY = "musicCommandTarget";
 
@@ -40,7 +40,7 @@ export const PLAYBACK_MUSIC_COMMANDS = new Set([
 ]);
 
 export type MusicCommandTarget = {
-    client: Rawon;
+    client: Uta;
     guild: Guild;
     member: GuildMember;
     voiceChannelId: Snowflake;
@@ -70,7 +70,7 @@ export function isPlaybackMusicCommand(
 }
 
 export function shouldProcessPrefixMusicCommand(
-    client: Rawon,
+    client: Uta,
     guild: Guild,
     isMentionPrefix: boolean,
 ): boolean {
@@ -115,7 +115,7 @@ export async function applyMusicCommandTargetByIds(
         return null;
     }
 
-    const originClient = ctx.context.client as Rawon;
+    const originClient = ctx.context.client as Uta;
     const targetClient =
         originClient.multiBotManager.getBotById(botId)?.client ??
         (originClient.user?.id === botId ? originClient : null);
@@ -150,7 +150,7 @@ export async function resolveAndApplyMusicCommandTarget(
     }
 
     const target = await resolveMusicCommandTarget(
-        ctx.context.client as Rawon,
+        ctx.context.client as Uta,
         ctx.originGuild ?? null,
         ctx.author.id,
     );
@@ -173,7 +173,7 @@ function applyMusicCommandTarget(ctx: CommandContext, target: MusicCommandTarget
 }
 
 async function resolveMusicCommandTarget(
-    client: Rawon,
+    client: Uta,
     originGuild: Guild | null,
     userId: Snowflake,
 ): Promise<MusicCommandTarget | null> {
@@ -189,7 +189,7 @@ async function resolveMusicCommandTarget(
 }
 
 async function getMusicTargetCandidates(
-    client: Rawon,
+    client: Uta,
     originGuildId: Snowflake | null,
     userId: Snowflake,
 ): Promise<Candidate[]> {
@@ -253,7 +253,7 @@ async function getVoiceMember(guild: Guild, userId: Snowflake): Promise<GuildMem
 }
 
 function createTarget(
-    client: Rawon,
+    client: Uta,
     guild: Guild,
     member: GuildMember,
     voiceChannelId: Snowflake,

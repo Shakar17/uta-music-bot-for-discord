@@ -1,6 +1,6 @@
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
-export function getEffectivePrefix(client: Rawon, guildId: string | null): string {
+export function getEffectivePrefix(client: Uta, guildId: string | null): string {
     if (!guildId) {
         return client.config.mainPrefix;
     }

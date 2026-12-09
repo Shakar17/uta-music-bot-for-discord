@@ -4,7 +4,7 @@ import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { formatCodeSpan, formatPrefixedCommand } from "../../utils/functions/formatCodeSpan.js";
 import { getEffectivePrefix } from "../../utils/functions/getEffectivePrefix.js";
@@ -164,8 +164,8 @@ import { BOT_SETTINGS_DEFAULTS } from "../../utils/structures/SQLiteDataManager.
     },
 })
 export class SetupCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     public async contextRun(ctx: CommandContext): Promise<void> {
@@ -238,7 +238,7 @@ export class SetupCommand extends ContextCommand {
 
     private async showAvailableSettings(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         __: (key: string) => string,
     ): Promise<void> {
         const prefix = getEffectivePrefix(client, ctx.guild?.id ?? null);
@@ -408,7 +408,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupEmbedColor(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -455,7 +455,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupYesEmoji(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -491,7 +491,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupNoEmoji(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -527,7 +527,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupAltPrefix(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -577,7 +577,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupSplash(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -614,7 +614,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupDefaultVolume(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -668,7 +668,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupSelectionType(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -722,7 +722,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupSearchProvider(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -769,7 +769,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupAlwaysOn(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -804,7 +804,7 @@ export class SetupCommand extends ContextCommand {
 
     private async setupAudioCache(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         localCtx: LocalCommandContext,
         __: (key: string) => string,
     ): Promise<void> {
@@ -839,7 +839,7 @@ export class SetupCommand extends ContextCommand {
 
     private async resetAll(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         __: (key: string) => string,
     ): Promise<void> {
         const keys = [

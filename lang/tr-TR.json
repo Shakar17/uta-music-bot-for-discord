@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "Embed rengi {color} olarak ayarlandı.",
                     "reset": "Embed rengi varsayılana sıfırlandı.",
-                    "invalid": "Geçersiz hex renk kodu. 6 karakterlik bir hex kodu kullanın (ör: `#FF5733` veya `FF5733`)."
+                    "invalid": "Geçersiz hex renk kodu. 6 karakterlik bir hex kodu kullanın (ör: `#F21D2F` veya `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "Başarı emojisi {emoji} olarak ayarlandı.",

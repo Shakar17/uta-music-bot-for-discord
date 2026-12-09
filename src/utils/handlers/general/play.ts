@@ -210,7 +210,7 @@ export async function play(
             } else {
                 const tmpFile = nodePath.join(
                     os.tmpdir(),
-                    `rawon-direct-${Date.now()}-${Math.random().toString(36).slice(2)}.tmp`,
+                    `uta-direct-${Date.now()}-${Math.random().toString(36).slice(2)}.tmp`,
                 );
 
                 queue.client.logger.debug(

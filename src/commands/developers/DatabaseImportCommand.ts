@@ -8,7 +8,7 @@ import { MessageFlags, PermissionFlagsBits, type SlashCommandBuilder } from "dis
 import got from "got";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { i18n__, i18n__mf } from "../../utils/functions/i18n.js";
 
@@ -60,7 +60,7 @@ export class DatabaseImportCommand extends ContextCommand {
             await localCtx.deferReply({ flags: MessageFlags.Ephemeral });
         }
 
-        const client = ctx.client as Rawon;
+        const client = ctx.client as Uta;
         const __ = i18n__(client, ctx.guild);
         const __mf = i18n__mf(client, ctx.guild);
 

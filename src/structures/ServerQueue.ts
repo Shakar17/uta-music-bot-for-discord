@@ -39,7 +39,7 @@ import {
     hasSaveQueueState,
     hasSaveVoiceChannelStatusState,
 } from "../utils/typeGuards.js";
-import { type Rawon } from "./Rawon.js";
+import { type Uta } from "./Uta.js";
 
 function getPlayableSongUrl(song: Song): string {
     return song.playableUrl?.trim() || song.url;
@@ -1005,8 +1005,8 @@ export class ServerQueue {
         return this.player.state.status === AudioPlayerStatus.Idle && this.songs.size === 0;
     }
 
-    public get client(): Rawon {
-        return this.textChannel.client as Rawon;
+    public get client(): Uta {
+        return this.textChannel.client as Uta;
     }
 
     private get resolvedDefaultVolume(): number {

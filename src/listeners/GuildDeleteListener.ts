@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener, type ListenerOptions } from "@sapphire/framework";
 import { type Guild } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { type ExtendedDataManager } from "../typings/index.js";
 
 function hasDeleteMethods(
@@ -38,7 +38,7 @@ export class GuildDeleteListener extends Listener<typeof Events.GuildDelete> {
             `Bot was removed from guild: ${guild.name} (${guild.id}). Cleaning up database...`,
         );
 
-        const botId = (guild.client as Rawon).user?.id ?? "unknown";
+        const botId = (guild.client as Uta).user?.id ?? "unknown";
 
         try {
             if (hasDeleteMethods(this.container.data)) {

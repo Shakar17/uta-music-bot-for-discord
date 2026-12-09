@@ -7,11 +7,11 @@ import { normalizeSearchProvider } from "../functions/searchProvider.js";
 import { OperationManager } from "./OperationManager.js";
 
 export const BOT_SETTINGS_DEFAULTS: BotSettings = {
-    embedColor: "22C9FF",
+    embedColor: "F21D2F",
     yesEmoji: "✅",
     noEmoji: "❌",
     altPrefix: ["{mention}"],
-    requestChannelSplash: cdnAsset("/images/rawon_splash.png"),
+    requestChannelSplash: cdnAsset("/images/uta_splash.png"),
     defaultVolume: 100,
     musicSelectionType: "message",
     searchProvider: "dsp",

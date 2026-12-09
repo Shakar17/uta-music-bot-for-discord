@@ -1,4 +1,4 @@
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import { type SearchTrackResult } from "../../../typings/index.js";
 import {
     normalizeSearchTrackThumbnails,
@@ -23,7 +23,7 @@ async function withAccurateThumbnails(result: SearchTrackResult): Promise<Search
 }
 
 export async function searchTrack(
-    client: Rawon,
+    client: Uta,
     query: string,
     source: "soundcloud" | "youtube" | undefined = "youtube",
 ): Promise<SearchTrackResult> {

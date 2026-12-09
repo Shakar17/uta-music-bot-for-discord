@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 import { clientId, clientSecret } from "../../../config/env.js";
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import {
     type PlaylistMetadata,
     type SearchProvider,
@@ -63,7 +63,7 @@ function parseSpotifyResource(
     }
 }
 
-async function getSpotifyAccessToken(client: Rawon): Promise<string> {
+async function getSpotifyAccessToken(client: Uta): Promise<string> {
     if (cachedToken && cachedToken.expiresAt > Date.now() + 5_000) {
         return cachedToken.accessToken;
     }
@@ -91,7 +91,7 @@ async function getSpotifyAccessToken(client: Rawon): Promise<string> {
     return cachedToken.accessToken;
 }
 
-async function spotifyGet<T>(client: Rawon, path: string): Promise<T> {
+async function spotifyGet<T>(client: Uta, path: string): Promise<T> {
     const token = await getSpotifyAccessToken(client);
     return client.request
         .get(path.startsWith("http") ? path : `${SPOTIFY_API_BASE}${path}`, {
@@ -101,7 +101,7 @@ async function spotifyGet<T>(client: Rawon, path: string): Promise<T> {
 }
 
 async function collectPaging<T>(
-    client: Rawon,
+    client: Uta,
     firstPath: string,
     readItems: (page: unknown) => T[],
 ): Promise<T[]> {
@@ -235,7 +235,7 @@ async function resolveTracks(
     };
 }
 
-export async function resolveSpotifyUrl(client: Rawon, url: string): Promise<SearchTrackResult> {
+export async function resolveSpotifyUrl(client: Uta, url: string): Promise<SearchTrackResult> {
     if (!hasSpotifyCredentials()) {
         throw new Error("Spotify support requires SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET.");
     }

@@ -1,5 +1,5 @@
 import { type Guild, type GuildMember } from "discord.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type Song } from "../../typings/index.js";
 import { type SongManager } from "../structures/SongManager.js";
 import { formatBoldCodeSpan } from "./formatCodeSpan.js";
@@ -13,14 +13,14 @@ export function shouldShowPlaylistProgress(songCount: number, hasPlaylistMeta: b
 }
 
 export function formatResolvingPlaylistNotice(
-    client: Rawon,
+    client: Uta,
     guild: Guild | string | null | undefined,
 ): string {
     return i18n__mf(client, guild)("requestChannel.resolvingPlaylist");
 }
 
 export function formatAddingPlaylistProgress(
-    client: Rawon,
+    client: Uta,
     guild: Guild | string | null | undefined,
     current: number,
     total: number,

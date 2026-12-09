@@ -1,12 +1,12 @@
 import { promises as fs } from "node:fs";
 import nodePath from "node:path";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type Event } from "../../typings/index.js";
 import { pathStringToURLString } from "../functions/pathStringToURLString.js";
 
 export class EventsLoader {
     public constructor(
-        public client: Rawon,
+        public client: Uta,
         public path: string,
     ) {}
     public load(): void {

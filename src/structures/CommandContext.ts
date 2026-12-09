@@ -29,7 +29,7 @@ import {
     type TextBasedChannel,
     type User,
 } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { type MessageInteractionAction } from "../typings/index.js";
 import { createEmbed } from "../utils/functions/createEmbed.js";
 import { i18n__mf } from "../utils/functions/i18n.js";
@@ -106,7 +106,7 @@ export class CommandContext {
             return;
         }
 
-        const __mf = i18n__mf(this.context.client as Rawon, this.originGuild);
+        const __mf = i18n__mf(this.context.client as Uta, this.originGuild);
         const channelMention = this.originChannel
             ? `<#${this.originChannel.id}>`
             : this.originGuild.name;
@@ -387,7 +387,7 @@ export class CommandContext {
 
     public get client() {
         const musicTarget = this.additionalArgs.get("musicCommandTarget") as
-            | { client?: Rawon }
+            | { client?: Uta }
             | undefined;
         return musicTarget?.client ?? this.context.client;
     }

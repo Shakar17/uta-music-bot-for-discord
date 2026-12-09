@@ -4,7 +4,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener, type ListenerOptions } from "@sapphire/framework";
 import { ActivityType, ChannelType, type Presence, type TextChannel } from "discord.js";
 import i18n from "../config/index.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { ServerQueue } from "../structures/ServerQueue.js";
 import {
     type EnvActivityTypes,
@@ -49,10 +49,10 @@ function hasGetRequestChannel(
     once: true,
 })
 export class ReadyListener extends Listener<typeof Events.ClientReady> {
-    private currentClient!: Rawon;
+    private currentClient!: Uta;
 
     public async run(readyClient: typeof this.container.client): Promise<void> {
-        const client = readyClient as Rawon;
+        const client = readyClient as Uta;
         this.currentClient = client;
 
         if (client.application?.owner) {

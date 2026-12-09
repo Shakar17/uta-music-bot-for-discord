@@ -4,7 +4,7 @@ import { type CommandContext, ContextCommand } from "@stegripe/command-context";
 import { OAuth2Scopes, PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import { isMultiBot } from "../../config/env.js";
 import i18n from "../../config/index.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
 import { i18n__mf } from "../../utils/functions/i18n.js";
 import { MultiBotManager } from "../../utils/structures/MultiBotManager.js";
@@ -34,7 +34,7 @@ const SetVoiceChannelStatus = 281474976710656n;
 })
 export class InviteCommand extends ContextCommand {
     public async contextRun(ctx: CommandContext): Promise<void> {
-        const client = ctx.client as Rawon;
+        const client = ctx.client as Uta;
         const __mf = i18n__mf(client, ctx.guild);
 
         const permissions = [

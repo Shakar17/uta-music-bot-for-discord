@@ -6,7 +6,7 @@ import { PermissionFlagsBits, type SlashCommandBuilder } from "discord.js";
 import { cdnAsset } from "../../config/env.js";
 import i18n from "../../config/index.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type LyricsAPIResult, type QueueSong } from "../../typings/index.js";
 import { chunk } from "../../utils/functions/chunk.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
@@ -39,8 +39,8 @@ import { ButtonPagination } from "../../utils/structures/ButtonPagination.js";
     },
 })
 export class LyricsCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     public async contextRun(ctx: CommandContext): Promise<void> {
@@ -77,7 +77,7 @@ export class LyricsCommand extends ContextCommand {
     }
 
     public async fetchLyricsData(
-        client: Rawon,
+        client: Uta,
         song: string,
     ): Promise<LyricsAPIResult<false> | null> {
         if (client.config.stegripeApiLyricsToken) {
@@ -91,7 +91,7 @@ export class LyricsCommand extends ContextCommand {
     }
 
     private async fetchFromStegripeAPI(
-        client: Rawon,
+        client: Uta,
         song: string,
     ): Promise<(LyricsAPIResult<false> & { source?: string }) | null> {
         try {
@@ -133,7 +133,7 @@ export class LyricsCommand extends ContextCommand {
     }
 
     private async fetchFromLrclib(
-        client: Rawon,
+        client: Uta,
         song: string,
     ): Promise<(LyricsAPIResult<false> & { source?: string }) | null> {
         try {
@@ -204,7 +204,7 @@ export class LyricsCommand extends ContextCommand {
     }
 
     public async getLyrics(
-        client: Rawon,
+        client: Uta,
         ctx: CommandContext,
         song: string,
         songThumbnail?: string,

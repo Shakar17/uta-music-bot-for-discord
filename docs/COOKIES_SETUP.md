@@ -8,11 +8,11 @@
 
 ### Why do I need this?
 
-If you're hosting Rawon on cloud providers like OVHcloud, AWS, GCP, Azure, or other hosting services, you might encounter the error:
+If you're hosting Uta on cloud providers like OVHcloud, AWS, GCP, Azure, or other hosting services, you might encounter the error:
 
 > "Sign in to confirm you're not a bot"
 
-This happens because the platform blocks requests from data center IP addresses. By authenticating with a Google account, Rawon can generate valid cookies to bypass this restriction.
+This happens because the platform blocks requests from data center IP addresses. By authenticating with a Google account, Uta can generate valid cookies to bypass this restriction.
 
 ### Recommended Method: Using the Login Command
 
@@ -52,7 +52,7 @@ Cookies may eventually become stale due to server-side rotation. When this happe
 
 ### Docker Setup
 
-Docker users have automatic cookie persistence through the named volume `rawon:/app/cache`. The cookies and profile data are stored in this volume and persist across container restarts.
+Docker users have automatic cookie persistence through the named volume `uta:/app/cache`. The cookies and profile data are stored in this volume and persist across container restarts.
 
 The Docker image comes with Chromium pre-installed, so `!login start` works out of the box.
 
@@ -124,11 +124,11 @@ The bot will use this file if it exists. However, the `!login` method is recomme
 
 ### Mengapa saya butuh ini?
 
-Jika kamu hosting Rawon di cloud provider seperti OVHcloud, AWS, GCP, Azure, atau layanan hosting lainnya, kamu mungkin mengalami error:
+Jika kamu hosting Uta di cloud provider seperti OVHcloud, AWS, GCP, Azure, atau layanan hosting lainnya, kamu mungkin mengalami error:
 
 > "Sign in to confirm you're not a bot" (Masuk untuk memastikan kamu bukan bot)
 
-Ini terjadi karena platform memblokir request dari alamat IP data center. Dengan mengautentikasi menggunakan akun Google, Rawon bisa menghasilkan cookies yang valid untuk melewati pembatasan ini.
+Ini terjadi karena platform memblokir request dari alamat IP data center. Dengan mengautentikasi menggunakan akun Google, Uta bisa menghasilkan cookies yang valid untuk melewati pembatasan ini.
 
 ### Metode yang Direkomendasikan: Menggunakan Command Login
 
@@ -168,7 +168,7 @@ Cookies mungkin menjadi kedaluwarsa karena rotasi di sisi server. Jika ini terja
 
 ### Setup Docker
 
-Pengguna Docker memiliki persistence cookie otomatis melalui named volume `rawon:/app/cache`. Cookies dan data profil tersimpan di volume ini dan tetap ada setelah container restart.
+Pengguna Docker memiliki persistence cookie otomatis melalui named volume `uta:/app/cache`. Cookies dan data profil tersimpan di volume ini dan tetap ada setelah container restart.
 
 Docker image sudah termasuk Chromium, jadi `!login start` langsung bisa dipakai tanpa konfigurasi tambahan.
 

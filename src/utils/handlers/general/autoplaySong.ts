@@ -1,4 +1,4 @@
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import { type Song } from "../../../typings/index.js";
 import { resolveSearchProvider } from "../../functions/searchProvider.js";
 import {
@@ -52,7 +52,7 @@ async function resolveFromYouTubeMix(
 }
 
 async function resolveFromSearch(
-    client: Rawon,
+    client: Uta,
     currentSong: Song,
     excluded: Song[],
 ): Promise<Song | undefined> {
@@ -66,7 +66,7 @@ async function resolveFromSearch(
 }
 
 export async function resolveAutoplayCandidate(
-    client: Rawon,
+    client: Uta,
     currentSong: Song,
     history: Song[],
 ): Promise<Song | undefined> {

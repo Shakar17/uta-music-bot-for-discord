@@ -15,7 +15,7 @@ import process from "node:process";
 import { PassThrough, type Readable } from "node:stream";
 import { clearInterval, setInterval, setTimeout } from "node:timers";
 import got from "got";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
 const PRE_CACHE_AHEAD_COUNT = 5;
 const MAX_CACHE_SIZE_MB = 500;
@@ -69,7 +69,7 @@ export class AudioCacheManager {
     private readonly preCacheQueue: string[] = [];
     private isProcessingQueue = false;
 
-    public constructor(public readonly client: Rawon) {
+    public constructor(public readonly client: Uta) {
         this.cacheDir = path.resolve(process.cwd(), "cache", "audio");
         this.ensureCacheDir();
     }

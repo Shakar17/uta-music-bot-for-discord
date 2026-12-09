@@ -1,17 +1,17 @@
 {
-    "name": "rawon",
+    "name": "uta",
     "version": "4.7.0",
-    "description": "A simple powerful Discord music (multi-)bot built to fulfill your production desires. Easy to use, with no coding required.",
+    "description": "Uta — a powerful Discord music (multi-)bot. Energetic, colorful, futuristic, musical.",
     "license": "CC-BY-NC-ND-4.0",
-    "author": "Stegripe Development <support@stegripe.org>",
+    "author": "Shakar17",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/stegripe/rawon.git"
+        "url": "git+https://github.com/Shakar17/uta-music-bot-for-discord.git"
     },
     "bugs": {
-        "url": "https://github.com/stegripe/rawon/issues"
+        "url": "https://github.com/Shakar17/uta-music-bot-for-discord/issues"
     },
-    "homepage": "https://github.com/stegripe/rawon#readme",
+    "homepage": "https://github.com/Shakar17/uta-music-bot-for-discord#readme",
     "main": "index.js",
     "type": "module",
     "scripts": {

@@ -1,13 +1,13 @@
 import { type GuildMember, PermissionFlagsBits } from "discord.js";
 import { type CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../functions/createEmbed.js";
 import { i18n__, i18n__mf } from "../functions/i18n.js";
 import { getMusicCommandTarget } from "../functions/musicCommandTarget.js";
 import { createCmdExecuteDecorator } from "./createCmdExecuteDecorator.js";
 
 export const haveQueue = createCmdExecuteDecorator((ctx) => {
-    const client = ctx.client as Rawon;
+    const client = ctx.client as Uta;
     const __ = i18n__(client, ctx.guild);
     if (!ctx.guild?.queue) {
         void ctx.reply({
@@ -19,7 +19,7 @@ export const haveQueue = createCmdExecuteDecorator((ctx) => {
 });
 
 export const inVC = createCmdExecuteDecorator((ctx) => {
-    const client = ctx.client as Rawon;
+    const client = ctx.client as Uta;
     const __ = i18n__(client, ctx.guild);
     const member = ctx.member as GuildMember | null;
     if (!member?.voice.channel) {
@@ -32,7 +32,7 @@ export const inVC = createCmdExecuteDecorator((ctx) => {
 });
 
 export const validVC = createCmdExecuteDecorator((ctx) => {
-    const client = ctx.client as Rawon;
+    const client = ctx.client as Uta;
     const __ = i18n__(client, ctx.guild);
     const member = ctx.member as GuildMember | null;
     const voiceChannel = member?.voice.channel;
@@ -61,7 +61,7 @@ export const validVC = createCmdExecuteDecorator((ctx) => {
 });
 
 export const sameVC = createCmdExecuteDecorator((ctx) => {
-    const client = ctx.client as Rawon;
+    const client = ctx.client as Uta;
     const __ = i18n__(client, ctx.guild);
     const member = ctx.member as GuildMember | null;
 
@@ -109,7 +109,7 @@ export const sameVC = createCmdExecuteDecorator((ctx) => {
 
 export const useRequestChannel = createCmdExecuteDecorator((ctx) => {
     const localCtx = ctx as typeof ctx & LocalCommandContext;
-    const client = ctx.client as Rawon;
+    const client = ctx.client as Uta;
     const __ = i18n__(client, ctx.guild);
     const __mf = i18n__mf(client, ctx.guild);
     if (!ctx.guild) {

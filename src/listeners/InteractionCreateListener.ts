@@ -23,7 +23,7 @@ import {
 } from "discord.js";
 import { cdnAsset } from "../config/env.js";
 import { CommandContext } from "../structures/CommandContext.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { type ServerQueue } from "../structures/ServerQueue.js";
 import { type LoopMode, type LyricsAPIResult, type QueueSong } from "../typings/index.js";
 import { chunk } from "../utils/functions/chunk.js";
@@ -62,7 +62,7 @@ export class InteractionCreateListener extends Listener<typeof Events.Interactio
     }
 
     public async run(interaction: Interaction): Promise<void> {
-        const client = interaction.client as Rawon;
+        const client = interaction.client as Uta;
 
         const cacheKey = `${interaction.id}:${client.user?.id}`;
         if (this.processedInteractions.has(cacheKey)) {
@@ -569,7 +569,7 @@ export class InteractionCreateListener extends Listener<typeof Events.Interactio
             return;
         }
 
-        const client = interaction.client as Rawon;
+        const client = interaction.client as Uta;
         const thisBotGuild = client.guilds.cache.get(interaction.guild.id) ?? interaction.guild;
         const __mf = i18n__mf(client, thisBotGuild);
 
@@ -658,7 +658,7 @@ export class InteractionCreateListener extends Listener<typeof Events.Interactio
     }
 
     private async handleRequestChannelButton(interaction: ButtonInteraction): Promise<void> {
-        const client = interaction.client as Rawon;
+        const client = interaction.client as Uta;
         const guild = interaction.guild;
         if (!guild) {
             return;
@@ -999,7 +999,7 @@ export class InteractionCreateListener extends Listener<typeof Events.Interactio
         interaction: ButtonInteraction,
         queue: ServerQueue | undefined,
     ): Promise<void> {
-        const client = interaction.client as Rawon;
+        const client = interaction.client as Uta;
         const guild = interaction.guild;
         const __ = i18n__(client, guild);
         const __mf = i18n__mf(client, guild);
@@ -1034,7 +1034,7 @@ export class InteractionCreateListener extends Listener<typeof Events.Interactio
                 const data = await (
                     lyricsCommand as {
                         fetchLyricsData: (
-                            client: Rawon,
+                            client: Uta,
                             song: string,
                         ) => Promise<LyricsAPIResult<false> | null>;
                     }

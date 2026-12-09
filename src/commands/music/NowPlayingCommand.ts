@@ -17,7 +17,7 @@ import {
 import { cdnAsset } from "../../config/env.js";
 import i18n from "../../config/index.js";
 import { CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type QueueSong } from "../../typings/index.js";
 import { haveQueue } from "../../utils/decorators/MusicUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
@@ -49,8 +49,8 @@ import { normalizeTime } from "../../utils/functions/normalizeTime.js";
     },
 })
 export class NowPlayingCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
     @haveQueue
@@ -120,7 +120,7 @@ export class NowPlayingCommand extends ContextCommand {
         };
 
         const hasRequestChannel = ctx.guild
-            ? (ctx.guild.client as Rawon).requestChannelManager.hasRequestChannel(ctx.guild)
+            ? (ctx.guild.client as Uta).requestChannelManager.hasRequestChannel(ctx.guild)
             : false;
 
         if (hasRequestChannel) {

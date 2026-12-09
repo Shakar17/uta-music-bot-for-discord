@@ -1,12 +1,12 @@
 import { Collection, type GuildMember, type Snowflake, SnowflakeUtil } from "discord.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type QueueSong, type Song } from "../../typings/index.js";
 
 export class SongManager extends Collection<Snowflake, QueueSong> {
     private id = 0;
 
     public constructor(
-        public readonly client: Rawon,
+        public readonly client: Uta,
         public readonly guild: GuildMember["guild"],
     ) {
         super();
@@ -37,7 +37,7 @@ export class SongManager extends Collection<Snowflake, QueueSong> {
                 song,
             };
 
-            (this.client as Rawon | undefined)?.debugLog.logData(
+            (this.client as Uta | undefined)?.debugLog.logData(
                 "info",
                 "SONG_MANAGER",
                 `New value added to ${this.guild.name}(${this.guild.id}) song manager. Key: ${key}`,
@@ -66,7 +66,7 @@ export class SongManager extends Collection<Snowflake, QueueSong> {
     }
 
     public set(key: Snowflake, data: QueueSong): this {
-        (this.client as Rawon | undefined)?.debugLog.logData(
+        (this.client as Uta | undefined)?.debugLog.logData(
             "info",
             "SONG_MANAGER",
             `New value added to ${this.guild.name}(${this.guild.id}) song manager. Key: ${key}`,
@@ -77,7 +77,7 @@ export class SongManager extends Collection<Snowflake, QueueSong> {
     }
 
     public delete(key: Snowflake): boolean {
-        (this.client as Rawon | undefined)?.debugLog.logData(
+        (this.client as Uta | undefined)?.debugLog.logData(
             "info",
             "SONG_MANAGER",
             `Value ${key} deleted from ${this.guild.name}(${this.guild.id}) song manager.`,

@@ -20,7 +20,7 @@ import {
 } from "discord.js";
 import i18n from "../../config/index.js";
 import { CommandContext as LocalCommandContext } from "../../structures/CommandContext.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { type Song } from "../../typings/index.js";
 import { inVC, sameVC, validVC } from "../../utils/decorators/MusicUtil.js";
 import { createEmbed } from "../../utils/functions/createEmbed.js";
@@ -70,11 +70,11 @@ import { checkQuery, searchTrack } from "../../utils/handlers/GeneralUtil.js";
     },
 })
 export class SearchCommand extends ContextCommand {
-    private getClient(ctx: CommandContext): Rawon {
-        return ctx.client as Rawon;
+    private getClient(ctx: CommandContext): Uta {
+        return ctx.client as Uta;
     }
 
-    private isRequestChannel(client: Rawon, ctx: CommandContext): boolean {
+    private isRequestChannel(client: Uta, ctx: CommandContext): boolean {
         if (!ctx.guild) {
             return false;
         }
@@ -90,7 +90,7 @@ export class SearchCommand extends ContextCommand {
 
     private ensureSearchChannel(
         ctx: CommandContext,
-        client: Rawon,
+        client: Uta,
         __mf: ReturnType<typeof i18n__mf>,
     ): boolean {
         const target = getMusicCommandTarget(ctx as CommandContext & LocalCommandContext);

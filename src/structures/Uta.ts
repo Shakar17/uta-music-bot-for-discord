@@ -78,10 +78,10 @@ function wrapCommand(cmd: Command): CompatibleCommand {
 }
 
 class CommandsCompatibility {
-    private readonly client: Rawon;
+    private readonly client: Uta;
     public readonly aliases = new Collection<string, string>();
 
-    public constructor(client: Rawon) {
+    public constructor(client: Uta) {
         this.client = client;
     }
 
@@ -203,7 +203,7 @@ class CommandsCompatibility {
     }
 }
 
-export class Rawon extends SapphireClient {
+export class Uta extends SapphireClient {
     public startTimestamp = 0;
     public readonly config = config;
     public readonly data = new SQLiteDataManager<Record<string, GuildData>>(
@@ -257,11 +257,11 @@ export class Rawon extends SapphireClient {
             loadDefaultErrorListeners: false,
             logger: {
                 instance: new PinoLogger({
-                    name: "rawon",
+                    name: "uta",
                     timestamp: true,
                     level: config.isProd ? "info" : "debug",
                     formatters: {
-                        bindings: () => ({ pid: `Rawon@${process.pid}` }),
+                        bindings: () => ({ pid: `Uta@${process.pid}` }),
                     },
                 }),
             },
@@ -284,9 +284,9 @@ export class Rawon extends SapphireClient {
         try {
             const cookiesStart = Date.now();
             await this.cookies.initialize();
-            container.logger.debug(`[Rawon] Cookie init in ${Date.now() - cookiesStart}ms`);
+            container.logger.debug(`[Uta] Cookie init in ${Date.now() - cookiesStart}ms`);
         } catch (err) {
-            container.logger.warn("[Rawon] Cookie initialization failed (non-fatal):", err);
+            container.logger.warn("[Uta] Cookie initialization failed (non-fatal):", err);
         }
 
         if (this.config.isMultiBot) {
@@ -308,7 +308,7 @@ export class Rawon extends SapphireClient {
 
         const loginStart = Date.now();
         await this.login(loginToken);
-        container.logger.debug(`[Rawon] Login in ${Date.now() - loginStart}ms`);
+        container.logger.debug(`[Uta] Login in ${Date.now() - loginStart}ms`);
 
         if (this.config.isMultiBot) {
             container.logger.info(

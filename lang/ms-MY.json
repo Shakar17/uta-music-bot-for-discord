@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "Warna embed telah ditetapkan kepada {color}",
                     "reset": "Warna embed telah ditetapkan semula kepada lalai.",
-                    "invalid": "Kod warna hex tidak sah. Sila gunakan kod hex 6 aksara (cth: `#FF5733` atau `FF5733`)."
+                    "invalid": "Kod warna hex tidak sah. Sila gunakan kod hex 6 aksara (cth: `#F21D2F` atau `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "Emoji kejayaan telah ditetapkan kepada {emoji}",

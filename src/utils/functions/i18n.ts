@@ -1,6 +1,6 @@
 import { type Guild } from "discord.js";
 import i18n from "i18n";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 
 export const supportedLocales = [
     "en-US",
@@ -25,7 +25,7 @@ export function isSupportedLocale(locale: string): locale is SupportedLocale {
     return supportedLocales.includes(locale as SupportedLocale);
 }
 
-export function getGuildLocale(client: Rawon, guildId: string | null | undefined): string {
+export function getGuildLocale(client: Uta, guildId: string | null | undefined): string {
     if (!guildId) {
         return client.config.lang;
     }
@@ -34,7 +34,7 @@ export function getGuildLocale(client: Rawon, guildId: string | null | undefined
 }
 
 export function i18n__(
-    client: Rawon,
+    client: Uta,
     guild: Guild | string | null | undefined,
 ): (phrase: string, ...replace: string[]) => string {
     const guildId = typeof guild === "string" ? guild : guild?.id;
@@ -45,7 +45,7 @@ export function i18n__(
 }
 
 export function i18n__mf(
-    client: Rawon,
+    client: Uta,
     guild: Guild | string | null | undefined,
 ): (phrase: string, replacements?: Record<string, unknown>) => string {
     const guildId = typeof guild === "string" ? guild : guild?.id;

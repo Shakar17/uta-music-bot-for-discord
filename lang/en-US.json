@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "Embed color has been set to {color}",
                     "reset": "Embed color has been reset to default.",
-                    "invalid": "Invalid hex color. Please use a 6-character hex code (e.g., `#FF5733` or `FF5733`)."
+                    "invalid": "Invalid hex color. Please use a 6-character hex code (e.g., `#F21D2F` or `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "Success emoji has been set to {emoji}",

@@ -5,7 +5,7 @@ import {
     type PermissionsString,
     type TextChannel,
 } from "discord.js";
-import { type Rawon } from "../../structures/Rawon.js";
+import { type Uta } from "../../structures/Uta.js";
 import { createEmbed } from "../functions/createEmbed.js";
 import { i18n__mf } from "../functions/i18n.js";
 import { createCmdExecuteDecorator } from "./createCmdExecuteDecorator.js";
@@ -62,7 +62,7 @@ export const checkBotChannelPermissions = createCmdExecuteDecorator(async (ctx) 
     const missingPerms = requiredPerms.filter((perm) => !botPermissions.has(perm));
 
     if (missingPerms.length > 0) {
-        const __mf = i18n__mf(ctx.client as Rawon, ctx.guild);
+        const __mf = i18n__mf(ctx.client as Uta, ctx.guild);
         const permNames = missingPerms.map((perm) => {
             if (perm === PermissionFlagsBits.SendMessages) {
                 return "**`Send Messages`**";

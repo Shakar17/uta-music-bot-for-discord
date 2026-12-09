@@ -83,7 +83,7 @@
                 "embedColor": {
                     "set": "El color del embed se ha establecido a {color}",
                     "reset": "El color del embed se ha restablecido al valor predeterminado.",
-                    "invalid": "Código de color hexadecimal inválido. Usa un código hexadecimal de 6 caracteres (ej: `#FF5733` o `FF5733`)."
+                    "invalid": "Código de color hexadecimal inválido. Usa un código hexadecimal de 6 caracteres (ej: `#F21D2F` o `F21D2F`)."
                 },
                 "yesEmoji": {
                     "set": "El emoji de éxito se ha establecido a {emoji}",

@@ -16,7 +16,7 @@ import {
     type VoiceChannel,
     type VoiceState,
 } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { type RequesterDeafTimeoutReason, type ServerQueue } from "../structures/ServerQueue.js";
 import { type QueueSong } from "../typings/index.js";
 import { createEmbed, safeThumbUrl } from "../utils/functions/createEmbed.js";
@@ -29,7 +29,7 @@ import { i18n__, i18n__mf } from "../utils/functions/i18n.js";
 })
 export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateUpdate> {
     public async run(oldState: VoiceState, newState: VoiceState): Promise<Message | undefined> {
-        const client = newState.client as Rawon;
+        const client = newState.client as Uta;
 
         if (this.container.config.debugMode) {
             const oldCh = oldState.channel
@@ -613,7 +613,7 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
         _state: VoiceState,
         guild: typeof _state.guild,
     ): void {
-        const client = _state.client as Rawon;
+        const client = _state.client as Uta;
 
         if (vcMembers.size > 0) {
             return;
@@ -694,7 +694,7 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
         _state: VoiceState,
         guild: typeof _state.guild,
     ): void {
-        const client = _state.client as Rawon;
+        const client = _state.client as Uta;
 
         if (vcMembers.size <= 0) {
             return;

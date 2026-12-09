@@ -1,4 +1,4 @@
-import { type Rawon } from "../../../structures/Rawon.js";
+import { type Uta } from "../../../structures/Uta.js";
 import {
     type PlaylistMetadata,
     type SearchProvider,
@@ -350,7 +350,7 @@ export async function hydrateFromDump(song: Song): Promise<Song | undefined> {
     };
 }
 
-export function logYtDlpFailure(client: Rawon, context: string, error: unknown): void {
+export function logYtDlpFailure(client: Uta, context: string, error: unknown): void {
     client.logger.debug(`[${context}] yt-dlp lookup failed`, {
         error: error instanceof Error ? error.message : String(error),
     });

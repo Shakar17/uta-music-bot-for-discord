@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener, type ListenerOptions } from "@sapphire/framework";
 import { type Message, type PartialMessage } from "discord.js";
-import { type Rawon } from "../structures/Rawon.js";
+import { type Uta } from "../structures/Uta.js";
 import { hasGetRequestChannel } from "../utils/typeGuards.js";
 
 @ApplyOptions<ListenerOptions>({ event: Events.MessageDelete })
@@ -12,7 +12,7 @@ export class MessageDeleteListener extends Listener<typeof Events.MessageDelete>
         }
 
         const guild = message.guild;
-        const client = message.client as Rawon;
+        const client = message.client as Uta;
         const botId = client.user?.id ?? "unknown";
 
         let requestChannelData: { channelId: string | null; messageId: string | null } | null =

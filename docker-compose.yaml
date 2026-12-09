@@ -6,20 +6,20 @@ x-common-general: &common-general
         memory: 512M
 
 services:
-  rawon:
+  uta:
     <<: *common-general
-    # build:
-    #   context: .
-    #   dockerfile: Dockerfile
-    image: ghcr.io/stegripe/rawon:latest
-    container_name: rawon-bot
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: uta:latest
+    container_name: uta-bot
     env_file:
       - .env
       - dev.env
     ports:
       - "${DEVTOOLS_PORT:-3000}:${DEVTOOLS_PORT:-3000}"
     volumes:
-      - rawon:/app/cache
+      - uta:/app/cache
 
 volumes:
-  rawon:
+  uta:

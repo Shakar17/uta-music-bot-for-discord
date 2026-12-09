@@ -19,8 +19,9 @@ RUN pnpm prune --production
 
 FROM node:24-alpine
 
-LABEL name="rawon"
-LABEL maintainer="Stegripe Development <support@stegripe.org>"
+LABEL name="uta"
+LABEL maintainer="Shakar17"
+LABEL description="Uta — Discord music (multi-)bot"
 
 WORKDIR /app
 

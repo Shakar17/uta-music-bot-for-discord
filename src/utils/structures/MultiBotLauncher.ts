@@ -1,14 +1,14 @@
 import process from "node:process";
 import { setTimeout } from "node:timers";
 import { clientOptions, discordTokens, isMultiBot, isProd } from "../../config/index.js";
-import { Rawon } from "../../structures/Rawon.js";
+import { Uta } from "../../structures/Uta.js";
 import { createScopedLogger } from "./createLogger.js";
 import { MultiBotManager } from "./MultiBotManager.js";
 
 const log = createScopedLogger("MultiBot", isProd);
 
 export class MultiBotLauncher {
-    private readonly clients: Rawon[] = [];
+    private readonly clients: Uta[] = [];
     private readonly multiBotManager = MultiBotManager.getInstance();
 
     private static readonly SAVE_QUEUE_TIMEOUT_MS = 5000;
@@ -94,8 +94,8 @@ export class MultiBotLauncher {
         token: string,
         tokenIndex: number,
         options: typeof clientOptions,
-    ): Promise<Rawon> {
-        const client = new Rawon(options);
+    ): Promise<Uta> {
+        const client = new Uta(options);
         client.on("clientReady", () => {
             log.info(
                 `[MultiBot] Bot #${tokenIndex} (${client.user?.tag}) is ready! (${client.guilds.cache.size} guilds)`,
@@ -164,7 +164,7 @@ export class MultiBotLauncher {
         log.info(`[MultiBot] Successfully started ${this.clients.length} bot instances!`);
     }
 
-    public getClients(): Rawon[] {
+    public getClients(): Uta[] {
         return this.clients;
     }
 
