@@ -12,8 +12,8 @@ import {
 import { type Got } from "got";
 import type * as config from "../config/index.js";
 import { type CommandContext } from "../structures/CommandContext.js";
-import { type Uta } from "../structures/Uta.js";
 import { type ServerQueue } from "../structures/ServerQueue.js";
+import { type Uta } from "../structures/Uta.js";
 import { type AudioCacheManager } from "../utils/structures/AudioCacheManager.js";
 import { type ClientUtils } from "../utils/structures/ClientUtils.js";
 import { type CookiesManager } from "../utils/structures/CookiesManager.js";

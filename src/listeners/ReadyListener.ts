@@ -4,8 +4,8 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener, type ListenerOptions } from "@sapphire/framework";
 import { ActivityType, ChannelType, type Presence, type TextChannel } from "discord.js";
 import i18n from "../config/index.js";
-import { type Uta } from "../structures/Uta.js";
 import { ServerQueue } from "../structures/ServerQueue.js";
+import { type Uta } from "../structures/Uta.js";
 import {
     type EnvActivityTypes,
     type ExtendedDataManager,

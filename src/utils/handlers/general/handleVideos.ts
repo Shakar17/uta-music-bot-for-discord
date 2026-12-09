@@ -9,8 +9,8 @@ import {
     type VoiceChannel,
 } from "discord.js";
 import { type CommandContext } from "../../../structures/CommandContext.js";
-import { type Uta } from "../../../structures/Uta.js";
 import { ServerQueue, type ServerQueueTextChannel } from "../../../structures/ServerQueue.js";
+import { type Uta } from "../../../structures/Uta.js";
 import { type PlaylistMetadata, type Song } from "../../../typings/index.js";
 import { chunk } from "../../functions/chunk.js";
 import { createEmbed } from "../../functions/createEmbed.js";

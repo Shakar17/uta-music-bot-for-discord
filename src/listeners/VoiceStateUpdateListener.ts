@@ -16,8 +16,8 @@ import {
     type VoiceChannel,
     type VoiceState,
 } from "discord.js";
-import { type Uta } from "../structures/Uta.js";
 import { type RequesterDeafTimeoutReason, type ServerQueue } from "../structures/ServerQueue.js";
+import { type Uta } from "../structures/Uta.js";
 import { type QueueSong } from "../typings/index.js";
 import { createEmbed, safeThumbUrl } from "../utils/functions/createEmbed.js";
 import { formatBoldMarkdownLink } from "../utils/functions/formatMarkdown.js";

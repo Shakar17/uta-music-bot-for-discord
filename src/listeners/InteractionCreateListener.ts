@@ -23,8 +23,8 @@ import {
 } from "discord.js";
 import { cdnAsset } from "../config/env.js";
 import { CommandContext } from "../structures/CommandContext.js";
-import { type Uta } from "../structures/Uta.js";
 import { type ServerQueue } from "../structures/ServerQueue.js";
+import { type Uta } from "../structures/Uta.js";
 import { type LoopMode, type LyricsAPIResult, type QueueSong } from "../typings/index.js";
 import { chunk } from "../utils/functions/chunk.js";
 import { createEmbed } from "../utils/functions/createEmbed.js";
